@@ -17,6 +17,21 @@ This document contains loose instructions on how to reverse engineer the address
 
 ## Setting up x64dbg
 
+## Wine
+1. Start CreationKit from Steam with `PROTON_LOG=1 STEAM_COMPAT_LAUNCHER_SERVICE=proton %command%`
+2. Open log file in `~/steam-2722710.log` and copy the command at the top that looks like:
+```bash
+/home/yak/.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/pressure-vessel/bin/steam-runtime-launch-client \
+	--bus-name=:1.233 \
+	-- \
+	bash
+```
+3. Run that command, then use wine to run x64dbg in the same prefix:
+```bash
+wine /home/you/x64dbg/x64dbg.exe
+```
+4. Attach and enjoy
+
 ## How to find Addresses
 ### With a Pattern
 If the previous version of the RELB has an RVA and a pattern like so:
@@ -106,7 +121,22 @@ B0064 0 vtable_need_4885D20F84????????48895C24??48896C24??48897424??574154415541
 
 ### str
 ### v0
-### in
+
+### in_
+For RELB where we have `in_48895C24??4C897C24??44897C24??48894424??488D450048894424??4C8D8D????????4C8D45??488D55??488D4D??FF15????????488D4D??FF15????????448B8424????????498BD6488D8D????????E8????????` we need to do the following:
+
+1. Search for that pattern
+2. Once you find the pattern, look for a call to another function like:
+```asm
+CALL thunk_FUN_141b15510
+```
+3. Double click that function, that should bring you to a line with a `JUMP` instruction
+```asm
+JMP FUN_141b15510
+```
+4. Double click that function, and you should be at the address we need
+
+### v_in
 Some RELB have a pattern that looks like:
 
 ```
@@ -123,7 +153,7 @@ For these, we need to find the function that matches the pattern `40534883EC2048
 00000001420112C0   | 40:53                    | push rbx                                            |
 ```
 4. Open the reference it links to
-5. On the `jmp` instruction, right click and choose **Find references to** --> **Selected addresses** OR hit **Ctrl-R**
+5. On the `jmp` or instruction, right click and choose **Find references to** --> **Selected addresses** OR hit **Ctrl-R**
 6. This will probably bring up multiple references (indexes added for documentation):
 ```
 Index  Address          Disassembly                 
