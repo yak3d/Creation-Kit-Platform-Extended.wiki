@@ -21,7 +21,7 @@ One of the biggest bonuses of using CKPE for most is the ability to have themes.
 
 Instead of relying on CKPE to theme Creation Kit, we need to actually theme the entirety of Windows which `winetricks` makes very easy.
 
-> [!INFO]
+> [!IMPORTANT]
 > The downside to this, is every window that uses a default Windows appearance, will be themed this way. However this *only* affects the Creation Kit prefix, so it is unlikely you'll notice this being a problem.
 > 
 > The other downside is the top of the Creation Kit (the toolbar) will be in the Windows Classic theme
