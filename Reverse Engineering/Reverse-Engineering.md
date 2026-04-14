@@ -198,3 +198,10 @@ BF6254 128 8B05????????FFC08905????????C5F057C9C4E1F22AC88B05????????C5F857C0C4E
 0000000140BF626B   | 8B05 8B46EF0C            | mov eax,dword ptr ds:[14DAEA8FC]                    |
 ```
 4. The addresses in the pointers in lines 254 and 26B are the ones we're interested in!
+
+## Finding Loading Percentage
+1. Open the old .exe and the RVA in the 3rd and 4th index (0 indexed) are the variables
+2. At that RVA, find references. You'll probably find the string "Too many selected files to compile!" or similar in one of the functions that reference the variable
+3. Find that same function in the new .exe using the string and look for the usage of the variable on a similar line in the new function
+
+<img width="2334" height="534" alt="image" src="https://github.com/user-attachments/assets/911c9f6d-7bfc-4ebd-84d4-5a236fa3e054" />
